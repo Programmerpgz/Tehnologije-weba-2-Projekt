@@ -9,11 +9,13 @@ import { store } from './store/index.js'
 import { logout } from './store/authSlice.js'
 import { persistSession } from './store/persistSession.js'
 
-// Istek tokena obrađuje se na jednom mjestu: svaki odgovor 401 odjavljuje korisnika,
-// a ProtectedRoute ga zatim šalje na prijavu.
+// Obrada isteka tokena
 setUnauthorizedHandler(() => store.dispatch(logout()))
+
+// Vraćanje spremljene sesije
 persistSession(store)
 
+// Pokretanje aplikacije
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <Provider store={store}>
