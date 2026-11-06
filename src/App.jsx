@@ -5,6 +5,7 @@ import CandidatesPage from "./pages/CandidatesPage";
 import NotFoundPage from "./pages/NotFoundPage";
 import CandidateDetailPage from "./pages/CandidateDetailPage";
 import CandidateForm from "./pages/CandidateFormPage";
+import LessonForm from "./components/LessonsForm";
 
 export default function App() {
   return (
@@ -25,6 +26,8 @@ export default function App() {
         />
         <Route path="/candidates/new" element={<CandidateForm />} />
 <Route path="/candidates/:candidateId/edit" element={<CandidateForm />} />
+
+  <Route path="lessons/new" element={<LessonForm />} />
       </Routes>
     </Layout>
   );
