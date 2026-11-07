@@ -102,3 +102,7 @@ Tok podataka: `komponenta → hook / thunk (store) → servis → http.js → AP
 | I4    | jedan izvor istine; izvedene vrijednosti se izračunavaju                                                            | `src/pages/CandidatesPage.jsx:44`, `:51`, `:54` (izvedeni podaci), `src/store/authSlice.js:53` (prijavljenost iz tokena), `src/hooks/useTableControls.js:16` (rezultat izračunat)                                                                                                             |
 
 ## Navod o upotrebi jezičnih modela
+
+Pisanje teksta – AI mi je pomogao oblikovati i gramatički ispraviti tekst.
+Dizajn stranice – AI mi je dao prijedloge za boje, raspored i izgled stranice.
+Provjera implementiranih funkcionalnosti – AI mi je pomogao da provjerim jesu li u projektu implementirane sve tražene funkcionalnosti i elementi prema zadanim zahtjevima te jesam li nešto izostavio.
