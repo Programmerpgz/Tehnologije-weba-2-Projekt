@@ -2,7 +2,7 @@
 
 Jednostranična aplikacija u Reactu za evidenciju kandidata autoškole i njihovih vožnji.
 Projektni zadatak iz kolegija Tehnologije weba 2 (ak. god. 2026./2027.).
-Aplikacija podatke dohvaća i mijenja preko zadanog REST poslužitelja `autoskola` (vrata 4100).
+Aplikacija podatke dohvaća i mijenja preko zadanog REST poslužitelja `autoskola` (port 4100).
 
 **Odabrana domena:** Autoškola (glavni resurs `/candidates`; ostali resursi: `/instructors`, `/lessons`, `/categories`).
 
@@ -103,6 +103,8 @@ Tok podataka: `komponenta → hook / thunk (store) → servis → http.js → AP
 
 ## Navod o upotrebi jezičnih modela
 
-Pisanje teksta – AI mi je pomogao oblikovati i gramatički ispraviti tekst.
-Dizajn stranice – AI mi je dao prijedloge za boje, raspored i izgled stranice.
-Provjera implementiranih funkcionalnosti – AI mi je pomogao da provjerim jesu li u projektu implementirane sve tražene funkcionalnosti i elementi prema zadanim zahtjevima te jesam li nešto izostavio.
+| Upotreba | AI alat | Detaljnije o korištenju |
+| :--- | :--- | :--- |
+| Pisanje teksta | ChatGPT | Korišten za oblikovanje, stilsku doradu i gramatički ispravak teksta. |
+| Dizajn stranice | Claude Code | Korišten za generiranje prijedloga boja, rasporeda elemenata i vizualnog izgleda stranice. |
+| Provjera funkcionalnosti | Claude Code | Korišten za provjeru usklađenosti implementiranih funkcionalnosti sa zadanim zahtjevima projekta. |
