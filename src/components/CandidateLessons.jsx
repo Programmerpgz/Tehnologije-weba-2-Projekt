@@ -31,7 +31,7 @@ export default function CandidateLessons({ candidateId, canEdit }) {
 
   // U storeu mogu stajati vožnje prethodnog kandidata dok se nove ne dohvate; njih ne prikazujemo.
   const isLoadedForThisCandidate = lessons.candidateId === candidateId
-  const items = isLoadedForThisCandidate ? lessons.items : []
+  const items = useMemo( () => (isLoadedForThisCandidate ? lessons.items : []), [isLoadedForThisCandidate, lessons.items]);
   const lessonsStatus = isLoadedForThisCandidate ? lessons.status : 'idle'
 
   // Dohvat pri otvaranju zaslona te ponovno kad izmjena poništi keš (isStale).

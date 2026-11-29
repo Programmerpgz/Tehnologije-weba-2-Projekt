@@ -1,4 +1,5 @@
 import { test } from 'node:test'
+import { Buffer } from 'node:buffer'
 import assert from 'node:assert/strict'
 import { enrichCandidates } from '../src/logic/candidates.js'
 import { enrichLessons } from '../src/logic/lessons.js'

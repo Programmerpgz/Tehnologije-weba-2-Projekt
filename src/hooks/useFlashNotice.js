@@ -1,19 +1,28 @@
-// Jednokratna obavijest nakon preusmjeravanja, npr. navigate('/candidates', { state: { notice: '...' } }).
-// Obavijest se prenese u stanje, a zapis u povijesti preglednika briše, pa se ne vraća pri osvježavanju.
+
 import { useEffect, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 
 export const useFlashNotice = () => {
   const location = useLocation()
   const navigate = useNavigate()
-  const [notice, setNotice] = useState('')
 
+  // Preuzmi obavijest odmah pri inicijalizaciji
+  const [notice, setNotice] = useState(
+    () => location.state?.notice || ''
+  )
+
+  // Očisti obavijest iz povijesti navigacije
   useEffect(() => {
     if (location.state?.notice) {
-      setNotice(location.state.notice)
-      navigate(location.pathname, { replace: true, state: null })
+      navigate(
+        `${location.pathname}${location.search}${location.hash}`,
+        {
+          replace: true,
+          state: null
+        }
+      )
     }
-  }, [location, navigate])
+  }, [location.pathname, location.search, location.hash, location.state, navigate])
 
   return [notice, setNotice]
 }
