@@ -1,3 +1,9 @@
+/* =========================================
+   GLOBALNE BOJE I CSS VARIJABLE
+   Definiranje glavnih boja koje se koriste
+   kroz cijelu aplikaciju.
+   ========================================= */
+
 :root {
   --ink: #26302b;
   --muted: #6f756f;
@@ -7,6 +13,12 @@
   --bg: #f7f5ef;
   --surface: #fff;
 }
+
+/* =========================================
+   OPĆI STILOVI STRANICE
+   Osnovna pravila za sve elemente, pozadinu,
+   tekst i prilagodbu sadržaja.
+   ========================================= */
 
 *, *::before, *::after { box-sizing: border-box; }
 
@@ -19,13 +31,23 @@ body {
   overflow-wrap: break-word;
 }
 
+/* Osnovni izgled slika, SVG elemenata i poveznica */
+
 img, svg { max-width: 100%; height: auto; }
 
 a { color: var(--green); }
 a:hover { color: var(--green-dark); }
 
+/* Pomoćne klase za tekst i učitavanje */
+
 .text-muted { color: var(--muted) !important; }
 .spinner-border { color: var(--green); }
+
+/* =========================================
+   NAVIGACIJSKA TRAKA I NAVIGACIJA
+   Izgled gornjeg izbornika, logotipa,
+   navigacijskih poveznica i korisničkog računa.
+   ========================================= */
 
 .app-navbar {
   min-height: 72px;
@@ -46,6 +68,8 @@ a:hover { color: var(--green-dark); }
 
 .app-brand:hover { color: #fff; }
 
+/* Ikona i naziv aplikacije */
+
 .brand-mark {
   display: grid;
   flex-shrink: 0;
@@ -65,6 +89,8 @@ a:hover { color: var(--green-dark); }
 .app-brand strong { font-size: 17px; font-weight: 600; }
 .app-brand small { color: #c5d0c8; font-size: 11px; }
 
+/* Navigacijske poveznice i aktivna stranica */
+
 .app-nav-links { gap: 18px; }
 
 .app-nav-links .nav-link {
@@ -76,6 +102,8 @@ a:hover { color: var(--green-dark); }
 .app-nav-links .nav-link:hover,
 .app-nav-links .nav-link.active { color: #fff; }
 .app-nav-links .nav-link.active { font-weight: 600; }
+
+/* Korisnički račun i gumbi za prijavu */
 
 .app-account { margin-left: auto; }
 
@@ -100,8 +128,17 @@ a:hover { color: var(--green-dark); }
 .app-login-button { border-color: #fff; color: var(--green-dark); background: #fff; }
 .app-login-button:hover { color: var(--green-dark); background: #e9eeea; }
 
+/* Gumb za otvaranje navigacije na manjim ekranima */
+
 .app-navbar-toggler { border-color: rgba(255, 255, 255, 0.4); }
 .app-navbar-toggler .navbar-toggler-icon { filter: invert(1); }
+
+
+/* =========================================
+   GLAVNI SADRŽAJ APLIKACIJE
+   Određuje širinu, minimalnu visinu i razmake
+   glavnog sadržaja stranica.
+   ========================================= */
 
 .app-main {
   max-width: 1160px;
@@ -109,6 +146,12 @@ a:hover { color: var(--green-dark); }
   padding-top: 48px;
   padding-bottom: 80px;
 }
+
+/* =========================================
+   NASLOVI I ZAGLAVLJA STRANICA
+   Uređuje glavne naslove, opise stranica
+   i gumbe koji se nalaze uz naslove.
+   ========================================= */
 
 .page-heading {
   display: flex;
@@ -141,13 +184,23 @@ a:hover { color: var(--green-dark); }
   font-size: 14px;
 }
 
+/* Gumbi uz naslov stranice */
+
 .page-heading-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
 }
 
+/* Razmak obavijesti na stranici kandidata */
+
 .candidates-page > .alert { margin-bottom: 20px; }
+
+/* =========================================
+   GUMBI I NJIHOV IZGLED
+   Definira zaobljenost, boje i ponašanje
+   gumba prilikom prelaska mišem.
+   ========================================= */
 
 .btn { border-radius: 4px; font-weight: 600; }
 
@@ -157,6 +210,12 @@ a:hover { color: var(--green-dark); }
 
 .btn-outline-primary { border-color: var(--green); color: var(--green); }
 .btn-outline-primary:hover { border-color: var(--green); color: #fff; background: var(--green); }
+
+/* =========================================
+   STATISTIKA I STATISTIČKE KARTICE
+   Prikazuje statističke podatke u stupcima
+   i uređuje njihov međusobni raspored.
+   ========================================= */
 
 .stats-grid {
   display: grid;
@@ -180,6 +239,12 @@ a:hover { color: var(--green-dark); }
 .stat-card > strong { font-size: clamp(24px, 3vw, 30px); font-weight: 600; line-height: 1.1; }
 .stat-card > span:last-child { margin-top: 4px; color: var(--muted); font-size: 12px; }
 
+/* =========================================
+   SAŽETAK KATEGORIJA
+   Uređuje prikaz kategorija i njihovih
+   pripadajućih vrijednosti.
+   ========================================= */
+
 .category-summary {
   display: flex;
   flex-wrap: wrap;
@@ -193,6 +258,13 @@ a:hover { color: var(--green-dark); }
 .category-chip { color: var(--muted); }
 .category-chip strong { color: var(--green); }
 
+
+/* =========================================
+   NASLOV POPISA KANDIDATA
+   Prikazuje naslov popisa i broj pronađenih
+   rezultata.
+   ========================================= */
+
 .directory-heading {
   display: flex;
   align-items: baseline;
@@ -204,12 +276,24 @@ a:hover { color: var(--green-dark); }
 .directory-heading h2 { margin: 0; font-size: 20px; font-weight: 600; }
 .results-count { color: var(--muted); font-size: 12px; white-space: nowrap; }
 
+/* =========================================
+   FILTERI I PRETRAŽIVANJE KANDIDATA
+   Uređuje područje za filtriranje i polja
+   za odabir kriterija pretraživanja.
+   ========================================= */
+
 .directory-filters {
   margin-bottom: 16px;
   padding: 14px 0;
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
 }
+
+/* =========================================
+   OBRASCI I POLJA ZA UNOS
+   Uređuje oznake, tekstualna polja,
+   padajuće izbornike i njihov fokus.
+   ========================================= */
 
 .form-label { font-size: 12px; font-weight: 600; }
 
@@ -228,6 +312,14 @@ a:hover { color: var(--green-dark); }
   box-shadow: none;
 }
 
+/* =========================================
+   TABLICA KANDIDATA I PAGINACIJA
+   Uređuje prikaz podataka u tablici,
+   zaglavlja, retke i navigaciju kroz stranice.
+   ========================================= */
+
+/* Omogućuje horizontalno pomicanje tablice */
+
 .table-responsive {
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
@@ -240,6 +332,8 @@ a:hover { color: var(--green-dark); }
   --bs-table-bg: transparent;
   --bs-table-hover-bg: #efede5;
 }
+
+/* Izgled ćelija i redaka tablice */
 
 .table > :not(caption) > * > * {
   padding: 12px;
@@ -259,12 +353,22 @@ a:hover { color: var(--green-dark); }
   font-size: inherit;
 }
 
+/* Poveznice unutar tablice */
+
 .table tbody td a { font-weight: 600; text-decoration: none; }
 .table tbody td a:hover { text-decoration: underline; }
+
+/* Navigacija između stranica rezultata */
 
 .pagination { flex-wrap: wrap; margin-top: 16px; }
 .page-link { border-radius: 0 !important; color: var(--green); }
 .page-item.active .page-link { border-color: var(--green); color: #fff; background: var(--green); }
+
+/* =========================================
+   KARTICE S DETALJIMA I PODACIMA
+   Uređuje izgled kartica koje prikazuju
+   detalje kandidata i ostale informacije.
+   ========================================= */
 
 .app-card {
   border: 1px solid var(--line);
@@ -276,6 +380,12 @@ a:hover { color: var(--green-dark); }
 .app-card .card-title { margin-bottom: 20px; font-size: 18px; font-weight: 600; }
 .app-card dt { color: var(--muted); font-size: 12px; font-weight: 600; }
 .app-card dd { font-size: 14px; }
+
+/* =========================================
+   CHECKBOX ELEMENTI
+   Uređuje izgled potvrdnih okvira i njihovih
+   tekstualnih oznaka.
+   ========================================= */
 
 .form-check {
   display: flex;
@@ -290,13 +400,32 @@ a:hover { color: var(--green-dark); }
 .form-check .form-check-input { float: none; margin: 0; }
 .form-check-label { font-size: 13px; }
 
+
+/* =========================================
+   PORUKE O GREŠKAMA I OBAVIJESTI
+   Uređuje izgled obavijesti koje se prikazuju
+   korisniku, primjerice kod grešaka.
+   ========================================= */
+
 .alert { border-radius: 4px; font-size: 14px; }
+
+/* =========================================
+   RESPONZIVNI DIZAJN – TABLETI
+   Prilagodba razmaka i veličina elemenata
+   za ekrane širine do približno 992 px.
+   ========================================= */
 
 @media (max-width: 991.98px) {
   .app-main { padding-top: 36px; padding-bottom: 60px; }
   .stat-card { padding: 16px 18px; }
   .app-card .card-body { padding: 20px; }
 }
+
+/* =========================================
+   RESPONZIVNI DIZAJN – MOBITELI
+   Prilagodba navigacije, naslova, gumba,
+   obrazaca i kartica za ekrane do 768 px.
+   ========================================= */
 
 @media (max-width: 767.98px) {
   .app-navbar,
@@ -308,16 +437,22 @@ a:hover { color: var(--green-dark); }
     padding-bottom: 48px;
   }
 
+    /* Mobilni prikaz navigacije */
+
   .app-navbar .navbar-collapse { padding: 8px 0 16px; }
   .app-brand { margin-right: 0; }
   .app-nav-links { gap: 0; }
   .app-nav-links .nav-link { padding: 12px 0; }
+
+    /* Korisnički račun u mobilnoj navigaciji */
 
   .app-account {
     margin: 8px 0 0;
     padding-top: 12px;
     border-top: 1px solid rgba(255, 255, 255, 0.15);
   }
+
+    /* Naslovi i akcijski gumbi na mobitelu */
 
   .page-heading {
     flex-direction: column;
@@ -326,12 +461,16 @@ a:hover { color: var(--green-dark); }
     padding-bottom: 20px;
   }
 
+    /* Veća polja i gumbi radi lakšeg korištenja */
+
   .page-heading-actions { width: 100%; }
   .page-heading-actions .btn { flex: 1 1 auto; }
 
   .btn { min-height: 44px; }
   .form-control,
   .form-select { min-height: 44px; font-size: 16px; }
+
+    /* Prilagodba statistike i kartica */
 
   .stat-card { padding: 14px 12px; }
   .stat-card > strong { font-size: 24px; }
@@ -340,7 +479,15 @@ a:hover { color: var(--green-dark); }
   .app-card .card-body { padding: 18px; }
 }
 
+/* =========================================
+   RESPONZIVNI DIZAJN – VRLO MALI EKRANI
+   Dodatna prilagodba za mobitele širine
+   do približno 480 px.
+   ========================================= */
+
 @media (max-width: 479.98px) {
+
+    /* Statističke kartice prikazuju se jedna ispod druge */
   .stats-grid { grid-template-columns: 1fr; }
 
   .stat-card {
@@ -358,6 +505,8 @@ a:hover { color: var(--green-dark); }
 
   .stat-index { margin: 0; }
   .stat-card > span:last-child { margin: 0; }
+
+    /* Dodatna prilagodba gumba, naslova i korisničkog imena */
 
   .page-heading-actions .btn { width: 100%; }
   .directory-heading h2 { font-size: 18px; }
