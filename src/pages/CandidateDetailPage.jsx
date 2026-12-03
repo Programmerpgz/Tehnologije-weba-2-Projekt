@@ -6,13 +6,11 @@ import Alert from '../components/Alert.jsx'
 import CandidateInfo from '../components/CandidateInfo.jsx'
 import CandidateLessons from '../components/CandidateLessons.jsx'
 import ConfirmDelete from '../components/ConfirmDelete.jsx'
-import DismissibleNotice from '../components/DismissibleNotice.jsx'
 import PageHeader from '../components/PageHeader.jsx'
 import RequestState from '../components/RequestState.jsx'
 import { useCandidateData } from '../hooks/useCandidateData.js'
 import { useDeleteCandidate } from '../hooks/useDeleteCandidate.js'
 import { useDocumentTitle } from '../hooks/useDocumentTitle.js'
-import { useFlashNotice } from '../hooks/useFlashNotice.js'
 import { enrichCandidates } from '../logic/candidates.js'
 import { findById } from '../logic/collections.js'
 import { fullName } from '../logic/names.js'
@@ -23,10 +21,7 @@ export default function CandidateDetailPage() {
   const navigate = useNavigate()
   const isAuthenticated = useSelector(selectIsAuthenticated)
   const { candidates, categories, instructors, status, error, reload } = useCandidateData()
-  const [notice, setNotice] = useFlashNotice()
-  const remove = useDeleteCandidate({
-    onDeleted: () => navigate('/candidates', { state: { notice: 'Kandidat je obrisan.' } }),
-  })
+  const remove = useDeleteCandidate({ onDeleted: () => navigate('/candidates'),})
 
   const found = findById(candidates, candidateId)
   const candidate = found ? enrichCandidates([found], categories, instructors)[0] : undefined
@@ -59,7 +54,6 @@ export default function CandidateDetailPage() {
             )}
           </PageHeader>
 
-          <DismissibleNotice message={notice} onDismiss={() => setNotice('')} />
           {remove.error && <Alert variant="danger">{remove.error}</Alert>}
           {remove.pendingId !== null && (
             <ConfirmDelete

@@ -28,16 +28,10 @@ export default function CandidateLessons({ candidateId, canEdit }) {
   const lessons = useSelector((state) => state.lessons)
   const lookups = useLookups()
   const [actionError, setActionError] = useState('')
+  const items = lessons.items
+  const lessonsStatus = lessons.status
 
-  // U storeu mogu stajati vožnje prethodnog kandidata dok se nove ne dohvate; njih ne prikazujemo.
-  const isLoadedForThisCandidate = lessons.candidateId === candidateId
-  const items = useMemo( () => (isLoadedForThisCandidate ? lessons.items : []), [isLoadedForThisCandidate, lessons.items]);
-  const lessonsStatus = isLoadedForThisCandidate ? lessons.status : 'idle'
-
-  // Dohvat pri otvaranju zaslona te ponovno kad izmjena poništi keš (isStale).
-  useEffect(() => {
-    dispatch(fetchLessons(candidateId))
-  }, [dispatch, candidateId, lessons.isStale])
+useEffect(() => {dispatch(fetchLessons(candidateId))}, [dispatch, candidateId])
 
   const rows = useMemo(() => enrichLessons(items, lookups.instructors), [items, lookups.instructors])
   const table = useTableControls(rows, {

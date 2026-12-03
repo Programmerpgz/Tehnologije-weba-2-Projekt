@@ -6,7 +6,6 @@ import { Link } from 'react-router-dom'
 import Alert from '../components/Alert.jsx'
 import ConfirmDelete from '../components/ConfirmDelete.jsx'
 import DataTable from '../components/DataTable.jsx'
-import DismissibleNotice from '../components/DismissibleNotice.jsx'
 import FilterSelect from '../components/FilterSelect.jsx'
 import PageHeader from '../components/PageHeader.jsx'
 import Pagination from '../components/Pagination.jsx'
@@ -15,7 +14,6 @@ import SearchBox from '../components/SearchBox.jsx'
 import { useCandidateData } from '../hooks/useCandidateData.js'
 import { useDeleteCandidate } from '../hooks/useDeleteCandidate.js'
 import { useDocumentTitle } from '../hooks/useDocumentTitle.js'
-import { useFlashNotice } from '../hooks/useFlashNotice.js'
 import { useTableControls } from '../hooks/useTableControls.js'
 import { enrichCandidates } from '../logic/candidates.js'
 import { formatDate } from '../logic/dates.js'
@@ -35,8 +33,7 @@ export default function CandidatesPage() {
   useDocumentTitle('Kandidati')
   const isAuthenticated = useSelector(selectIsAuthenticated)
   const { candidates, categories, instructors, status, error, reload } = useCandidateData()
-  const [notice, setNotice] = useFlashNotice()
-  const remove = useDeleteCandidate({ onDeleted: () => setNotice('Kandidat je obrisan.') })
+  const remove = useDeleteCandidate();
 
   // Kandidati s dodanim nazivom kategorije i instruktora; po njima se može pretraživati i sortirati.
   const rows = useMemo(() => enrichCandidates(candidates, categories, instructors), [candidates, categories, instructors])
@@ -98,7 +95,6 @@ export default function CandidatesPage() {
         )}
       </PageHeader>
 
-      <DismissibleNotice message={notice} onDismiss={() => setNotice('')} />
       {remove.error && <Alert variant="danger">{remove.error}</Alert>}
       {candidateToDelete && (
         <ConfirmDelete

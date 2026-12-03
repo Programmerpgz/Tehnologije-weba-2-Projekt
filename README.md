@@ -44,7 +44,7 @@ Datoteku `.env` treba izraditi **prije** `npm run dev` ili `npm run preview`. Iz
 | E-pošta           | Lozinka    | Uloga             |
 | ----------------- | ---------- | ----------------- |
 | test@autoskola.hr | lozinka123 | korisnik (`user`) |
-| nikolina.radic@autoskola.hr| lozinka123 | djelatnik|
+| nikolina.radic@autoskola.hr| lozinka123 | djelatnik(`staff`)|
 
 ## Zasloni i rute
 
@@ -83,7 +83,7 @@ Tok podataka: `komponenta → hook / thunk (store) → servis → http.js → AP
 | I1 | nepromjenjivost: sortiranje kopije i stvaranje novih vrijednosti | `src/logic/tableData.js:31`; `src/logic/candidates.js:10`; `src/logic/stats.js:7`; `src/hooks/useForm.js:15` |
 | I1 | modularnost: odvojeni components, hooks, services, store i logic | `src/components/Alert.jsx:3`; `src/hooks/useForm.js:5`; `src/services/http.js:32`; `src/store/index.js:7`; `src/logic/tableData.js:46` |
 | I1 | dva hooka ponovno upotrijebljena na više mjesta | `src/hooks/useForm.js:5`, upotreba: `src/components/CandidateForm.jsx:10`, `src/components/LessonForm.jsx:15`, `src/pages/LoginPage.jsx:18`; `src/hooks/useTableControls.js:6`, upotreba: `src/pages/CandidatesPage.jsx:43`, `src/components/CandidateLessons.jsx:43` |
-| I1 | čiste funkcije i testovi bez iscrtavanja komponenti | `src/logic/tableData.js:15-46`; `tests/forms.test.js:48-57`; `tests/logic.test.js:21-31`; `tests/tableData.test.js:39-45` |
+| I1 | čiste funkcije bez iscrtavanja komponenti | `src/logic/tableData.js:15-46` |
 | I2 | moderni JavaScript i deklarativni React prikaz | `src/main.jsx:1-14`; `src/hooks/useForm.js:5-15`; `src/App.jsx:21-38` |
 | I2 | servisni sloj: `fetch` izvan komponenti i bazna adresa iz okoline | `src/services/http.js:7`, `src/services/http.js:32`; `.env.example:1` |
 | I2 | REST metode GET, POST, PUT, PATCH i DELETE | `src/services/http.js:56-60`; `src/services/candidatesService.js:3-10`; `src/services/lessonsService.js:5-8` |
