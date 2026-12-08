@@ -4,7 +4,7 @@ import { useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { deleteCandidate } from '../store/candidatesSlice.js'
 
-export const useDeleteCandidate = ({ onDeleted } = {}) => {
+export const useDeleteCandidate = ({ onDeleted = () => {} } = {}) => {
   const dispatch = useDispatch()
   const saveStatus = useSelector((state) => state.candidates.saveStatus)
   const [pendingId, setPendingId] = useState(null)
@@ -20,12 +20,13 @@ export const useDeleteCandidate = ({ onDeleted } = {}) => {
   const confirm = async () => {
     try {
       await dispatch(deleteCandidate(pendingId)).unwrap()
-      setPendingId(null)
-      onDeleted()
     } catch (rejection) {
       setPendingId(null)
       setError(rejection.message)
+      return
     }
+    setPendingId(null)
+    onDeleted()
   }
 
   return { pendingId, error, isDeleting: saveStatus === 'saving', requestDelete, cancel, confirm }

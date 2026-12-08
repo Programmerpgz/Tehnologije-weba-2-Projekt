@@ -108,3 +108,4 @@ Tok podataka: `komponenta → hook / thunk (store) → servis → http.js → AP
 | Pisanje teksta | ChatGPT | Korišten za oblikovanje, stilsku doradu i gramatički ispravak teksta. |
 | Dizajn stranice | Claude Code | Korišten za generiranje prijedloga boja, rasporeda elemenata i vizualnog izgleda stranice. |
 | Provjera funkcionalnosti | Claude Code | Korišten za provjeru usklađenosti implementiranih funkcionalnosti sa zadanim zahtjevima projekta. |
+| Ispravak pogrešaka | Claude Code | Pronalaženje i ispravak pogrešaka, npr. neprosljeđeni onDeleted u useDeleteCandidate |
